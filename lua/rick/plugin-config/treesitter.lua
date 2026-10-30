@@ -18,6 +18,7 @@ local function GetParsers()
       'vue',
       'xml',
       'yaml',
+      'helm',
   }
 end
 
@@ -40,6 +41,7 @@ local function GetFileTypes()
         'vue',
         'xml',
         'yaml',
+        'helm',
     }
 end
 
