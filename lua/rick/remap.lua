@@ -55,7 +55,7 @@ NMap('<leader>dr', DotnetRestoreLegacyMonoRepo, 'Dotnet Restore')
 --Format Json
 NMap('<leader>fj', function() vim.cmd(":%!jq '.'") end, 'Format Json')
 
-NMap('<leader>ch', function() vim.cmd(':noh') end, 'Clear Highlight')
+NMap('ch', function() vim.cmd(':noh') end, 'Clear Highlight')
 
 --Use vim.ui.select to populate spelling suggestions
 require('rick.utils.spell')
