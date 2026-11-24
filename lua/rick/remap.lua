@@ -126,8 +126,8 @@ NMap('<leader>sg', builtin.git_files, 'Telescope Search Git files')
 NMap('<leader>sl', builtin.live_grep, 'Search Live Grep')
 NMap('<leader>gh', builtin.git_bcommits, 'Git History')
 
-NMap('<leader>tl', builtin.treesitter, 'Telescope Treesitter List Symbols')
-NMap('<leader>tm', function ()
+NMap('tl', builtin.treesitter, 'Telescope Treesitter List Symbols')
+NMap('tm', function ()
     builtin.treesitter(
         {
             prompt_title = 'Treesitter Functions / Methods',
