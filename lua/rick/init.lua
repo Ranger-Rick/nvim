@@ -4,6 +4,8 @@ vim.g.mapleader = " "
 -- in the CWD and source it after prompting to :trust the file.
 vim.o.exrc = true
 
+require('vim._core.ui2').enable({})
+
 --require('rick.plugin-config.lazy-config')
 require('rick.plugin-config.pack')
 require('rick.plugin-config.mason-config')
