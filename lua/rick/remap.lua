@@ -86,8 +86,16 @@ NMap('tp', function() vim.cmd(":tabp") end, 'Tab Previous')
 
 --QuickFix
 --C for QuickFix; K for Close :D
-NMap('<leader>co', function() vim.cmd(":copen") end, 'QuickFix Open')
-NMap('<leader>ck', function() vim.cmd(":cclose") end, 'QuickFix Close')
+NMap('co', function() vim.cmd(":copen") end, 'QuickFix Open')
+NMap('cl', function() vim.cmd(":cclose") end, 'QuickFix Close')
+NMap('cj', function ()
+    local file = vim.fs.find('.quickfix', { upward = true, path = vim.fn.getcwd() })[1]
+    if not file then
+        vim.notify('No .quickfix file', vim.log.levels.WARN)
+        return
+    end
+    vim.cmd('cfile ' .. vim.fn.fnameescape(file))
+end, 'Load Claude\'s Quickfix file')
 
 --Window Navigation
 vim.keymap.set('n', '<leader>j', '<C-w>j')
