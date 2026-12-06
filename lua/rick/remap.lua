@@ -85,7 +85,6 @@ NMap('tn', function() vim.cmd(":tabn") end, 'Tab Next')
 NMap('tp', function() vim.cmd(":tabp") end, 'Tab Previous')
 
 --QuickFix
---C for QuickFix; K for Close :D
 NMap('co', function() vim.cmd(":copen") end, 'QuickFix Open')
 NMap('cl', function() vim.cmd(":cclose") end, 'QuickFix Close')
 NMap('cj', function ()

@@ -8,6 +8,9 @@ vim.o.signcolumn = 'yes'
 vim.o.nu = true
 vim.o.relativenumber = true
 
+vim.o.ignorecase = true
+vim.o.smartcase = true
+
 vim.o.tabstop = 4
 vim.o.softtabstop = 4
 vim.o.shiftwidth = 4
@@ -22,6 +25,16 @@ vim.g.dotnet_errors_only = true
 vim.g.dotnet_show_project_file = false
 vim.o.spelllang = 'en_us'
 
+-- Enable diagnostic messages
+vim.diagnostic.config({
+    virtual_text = true,
+    signs = true,
+    underline = true,
+    update_in_insert = false,
+    severity_sort = true
+})
+
+--Window Navigation
 vim.keymap.set('n', '<leader>j', '<C-w>j')
 vim.keymap.set('n', '<leader>k', '<C-w>k')
 vim.keymap.set('n', '<leader>h', '<C-w>h')
@@ -31,14 +44,13 @@ function NMap(shortcut, func, desc)
     vim.keymap.set('n', shortcut, func, { desc = desc} )
 end
 
-NMap('<leader>ch', function() vim.cmd(':noh') end, '[C]lear [H]ighlight')
-NMap('<leader>ee', function() vim.cmd(":Ex") end, 'Activate NetRw file explorer')
+NMap('ch', function() vim.cmd(':noh') end, 'Clear Highlight')
+NMap('<leader>e', function() vim.cmd(":Ex") end, 'Activate NetRw file explorer')
 NMap('<leader>w', function() vim.cmd(":w") end, '[W]rite')
 NMap('<leader>q', function() vim.cmd(":q") end, '[Q]uit')
-NMap('<leader>FQ', function() vim.cmd(":q!") end, '[F]orce [Q]uit')
-NMap('<leader>tn', function() vim.cmd(":tabn") end, '[T]ab [N]ext')
-NMap('<leader>tp', function() vim.cmd(":tabp") end, '[Tab [P]revious')
-NMap('<leader>cn', function() vim.cmd(":cnext") end, 'QuickFix [N]ext')
-NMap('<leader>cp', function() vim.cmd(":cprev") end, 'QuickFix [P]rev')
-NMap('<leader>co', function() vim.cmd(":copen") end, 'QuickFix [O]pen')
-NMap('<leader>ck', function() vim.cmd(":cclose") end, 'QuickFix [C]lose')
+NMap('<leader>fq', function() vim.cmd(":q!") end, 'Force Quit a single file')
+NMap('<leader>FQ', function() vim.cmd(":qall!") end, 'Force Quit')
+NMap('tn', function() vim.cmd(":tabn") end, '[T]ab [N]ext')
+NMap('tp', function() vim.cmd(":tabp") end, '[Tab [P]revious')
+NMap('co', function() vim.cmd(":copen") end, 'QuickFix Open')
+NMap('cl', function() vim.cmd(":cclose") end, 'QuickFix Close')
