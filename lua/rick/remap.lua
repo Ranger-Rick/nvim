@@ -112,6 +112,12 @@ NMap('<C-s>', function ()
     vim.cmd(':noh')
 end, 'Swap true/false values')
 
+--Escape Spaces and junk for scp stuff
+NMap('<C-e>', function ()
+    vim.cmd([[:s/\([ ()]\)/\\\1/g]])
+    vim.cmd(':noh')
+end, 'Escpae Spaces')
+
 -- Dadbod
 vim.g.db_ui_execute_on_save = 0
 vim.g.db_ui_use_nvim_notify = 1
