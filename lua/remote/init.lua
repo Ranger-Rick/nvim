@@ -1,6 +1,9 @@
 --General Remap
 ---------------
 
+require('vim._core.ui2').enable({})
+require('rick.utils.macro-autocmd')
+
 vim.g.mapleader = " "
 
 vim.o.signcolumn = 'yes'
