@@ -85,9 +85,9 @@ NMap('tn', function() vim.cmd(":tabn") end, 'Tab Next')
 NMap('tp', function() vim.cmd(":tabp") end, 'Tab Previous')
 
 --QuickFix
-NMap('co', function() vim.cmd(":copen") end, 'QuickFix Open')
-NMap('cl', function() vim.cmd(":cclose") end, 'QuickFix Close')
-NMap('cj', function ()
+NMap('<leader>co', function() vim.cmd(":copen") end, 'QuickFix Open')
+NMap('<leader>cl', function() vim.cmd(":cclose") end, 'QuickFix Close')
+NMap('<leader>cj', function ()
     local file = vim.fs.find('.quickfix', { upward = true, path = vim.fn.getcwd() })[1]
     if not file then
         vim.notify('No .quickfix file', vim.log.levels.WARN)
